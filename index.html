@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taahir agentic OS × supergrok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: #05040f;
+            overflow: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.05em;
+        }
+
+        .cinematic-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.78) saturate(1.2);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(5,4,15,0.4) 0%, rgba(5,4,15,0.75) 65%);
+            z-index: 2;
+        }
+
+        .main-text {
+            font-size: clamp(3.2rem, 9vw, 7.5rem);
+            line-height: 0.88;
+            font-weight: 700;
+            letter-spacing: -0.07em;
+        }
+
+        .three-d-text {
+            transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            display: inline-block;
+        }
+
+        .three-d-text:hover {
+            transform: perspective(600px) rotateX(16deg) rotateY(-12deg) translateZ(55px);
+        }
+
+        .mouse-glow {
+            position: fixed;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.09) 0%, transparent 70%);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 15;
+            mix-blend-mode: screen;
+            transition: transform 0.06s ease-out;
+        }
+
+        .premium-text {
+            text-shadow: 0 0 80px rgba(167, 139, 250, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <video class="cinematic-video" autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="relative z-20 min-h-screen flex items-center justify-center px-8">
+        <div class="text-center max-w-6xl">
+            
+            <!-- Subtle badge -->
+            <div class="mb-10">
+                <div class="inline-flex items-center gap-x-3 px-6 py-2.5 rounded-3xl bg-white/5 border border-white/10 text-sm tracking-[2px]">
+                    <div class="w-1.5 h-1.5 bg-violet-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium text-white/60">POWERED BY SUPER GROK</span>
+                </div>
+            </div>
+
+            <!-- Hero Text -->
+            <div class="mb-8">
+                <h1 class="main-text text-white tracking-[-0.075em] leading-none">
+                    <span class="three-d-text">taahir agentic OS</span><br>
+                    <span class="three-d-text text-violet-400">× supergrok</span>
+                </h1>
+            </div>
+
+            <p class="max-w-md mx-auto text-2xl text-white/65 tracking-tight">
+                One prompt.<br>
+                Infinite visual power.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Mouse Glow -->
+    <div id="mouse-glow" class="mouse-glow hidden md:block"></div>
+
+    <!-- Bottom subtle bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 px-8 py-7 flex justify-between items-center text-xs tracking-[1.5px] text-white/35">
+        <div>TAHIR BUILDER OS</div>
+        <div>ONE PROMPT. PURE BEAUTY.</div>
+    </div>
+
+    <script>
+        // Mouse Glow
+        function initMouseGlow() {
+            const glow = document.getElementById('mouse-glow');
+            if (!glow) return;
+
+            document.addEventListener('mousemove', (e) => {
+                glow.style.left = `${e.clientX - 260}px`;
+                glow.style.top = `${e.clientY - 260}px`;
+                glow.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+        }
+
+        // Subtle 3D tilt on hero text
+        function initHeroTilt() {
+            const texts = document.querySelectorAll('.three-d-text');
+            
+            texts.forEach(text => {
+                const container = text.parentElement;
+                
+                container.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) - 0.5;
+                    const y = ((e.clientY - rect.top) / rect.height) - 0.5;
+
+                    text.style.transition = 'transform 0.08s ease-out';
+                    text.style.transform = `perspective(550px) rotateX(${y * -14}deg) rotateY(${x * 18}deg) translateZ(35px)`;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    text.style.transition = 'transform 0.85s cubic-bezier(0.23, 1, 0.32, 1)';
+                    text.style.transform = 'perspective(550px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+                });
+            });
+        }
+
+        function initialize() {
+            initMouseGlow();
+            initHeroTilt();
+
+            // Auto play video
+            const video = document.querySelector('video');
+            if (video) video.play().catch(() => {});
+
+            console.log('%c[Taahir Visual] Pure visual experience initialized.', 'color:#64748b');
+        }
+
+        window.onload = initialize;
+    </script>
+</body>
+</html>
